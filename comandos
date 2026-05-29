@@ -1,0 +1,41 @@
+docker exec -it ipv6-cliente sh
+
+
+no cliente:
+
+tshark -i eth0 -Y "dhcpv6 || icmpv6"
+ip -6 addr exibe o ip recebido do kea
+
+
+no servidor:
+
+docker logs -f servidor-kea
+
+ANOTAÇÕES
+
+IP
+roteador fd00:5555:2840::10
+cliente fd00:5555:2840::20
+servidor fd00:5555:2840::30
+
+subrede fd00:1234:5678::/64 "fixed-cidr-v6"
+
+editei o /etc/bind/named.conf para escutar ipv6
+adicionar (parei nesa parte):
+# Zona Direta: Nome -> IP
+zone "minharede.ipv6" {
+    type master;
+    file "/etc/bind/db.minharede.ipv6";
+};
+
+# Zona Reversa: IP -> Nome
+# Para o seu prefixo fd00:5555:2840::/64
+zone "0.4.8.2.5.5.5.5.0.0.d.f.ip6.arpa" {
+    type master;
+    file "/etc/bind/db.rev.minharede.ipv6";
+};
+
+
+/home/ellencandy/Área de trabalho/IPv6/codes/radvd
+
+      - ./radvd.conf:/etc/radvd.conf

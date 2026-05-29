@@ -1,0 +1,21 @@
+$TTL 604800
+@ IN SOA ns.labipv6.local. admin.labipv6.local. (
+        2026051901 ; Serial
+        604800     ; Refresh
+        86400      ; Retry
+        2419200    ; Expire
+        604800 )   ; Negative Cache TTL
+
+; Name Server
+@       IN NS      ns.labipv6.local.
+
+; Registros PTR (Reversos)
+; fd00:5555:2840::20 -> ns.labipv6.local / servidor.labipv6.local
+0.2.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0 IN PTR ns.labipv6.local.
+0.3.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0 IN PTR servidor.labipv6.local.
+
+; fd00:5555:2840::10 -> roteador.labipv6.local
+0.1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0 IN PTR roteador.labipv6.local.
+
+; fd00:5555:2840::100 -> cliente.labipv6.local
+0.0.1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0 IN PTR cliente.labipv6.local.

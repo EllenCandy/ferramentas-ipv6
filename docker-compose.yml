@@ -1,0 +1,67 @@
+services:
+
+  servidor:
+    image: alpine
+    container_name: servidor-kea
+    volumes:
+      - ./kea-dhcp6.conf:/etc/kea/kea-dhcp6.conf
+    command: >
+      sh -c "apk add --no-cache kea-dhcp6 && 
+             mkdir -p /var/lib/kea /run/kea && 
+             chmod 750 /run/kea &&
+             kea-dhcp6 -c /etc/kea/kea-dhcp6.conf"
+    tty: true
+    networks:
+      myipv6net:
+        ipv6_address: "fd00:5555:2840::30"
+
+  roteador:
+    image: alpine
+    container_name: radvd-router
+    command: >
+      sh -c "apk add --no-cache radvd iputils iproute2 &&
+         mkdir -p /run/radvd &&
+         radvd -n -d 5 -C /etc/radvd.conf"
+    sysctls:
+      - net.ipv6.conf.all.forwarding=1
+    cap_add:
+      - NET_ADMIN
+    security_opt:
+      - apparmor:unconfined
+    volumes:
+      - ./radvd.conf:/etc/radvd.conf
+    networks:
+      myipv6net:
+        ipv6_address: "fd00:5555:2840::10"
+
+  cliente:
+    image: alpine
+    container_name: ipv6-cliente
+    command: >
+      sh -c "apk add --no-cache iputils iproute2 tshark bind-tools ndisc6 dhcpcd && 
+             sleep 3600"
+    privileged: true
+    security_opt:
+      - seccomp:unconfined
+    networks:
+      myipv6net:
+
+  dns:
+    image: ubuntu/bind9
+    container_name: ipv6-dns
+    volumes:
+      - ./named.conf.local:/etc/bind/named.conf.local
+      - ./db.labipv6:/etc/bind/db.labipv6
+      - ./db.rev.labipv6:/etc/bind/db.rev.labipv6
+    networks:
+      myipv6net:
+        ipv6_address: "fd00:5555:2840::20"
+
+networks:
+  myipv6net:
+    driver: bridge
+    enable_ipv6: true
+    ipam:
+      driver: default
+      config:
+        - subnet: "fd00:5555:2840::/64"

@@ -1,0 +1,11 @@
+// Zona Direta: Nome -> IP
+zone "labipv6.local" {
+    type master;
+    file "/etc/bind/db.labipv6";
+};
+
+// Zona Reversa: IP -> Nome (Para o prefixo fd00:5555:2840::/64)
+zone "0.0.0.0.0.4.8.2.5.5.5.5.0.0.d.f.ip6.arpa" {
+    type master;
+    file "/etc/bind/db.rev.labipv6";
+};

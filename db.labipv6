@@ -1,0 +1,16 @@
+$TTL 604800
+@ IN SOA ns.labipv6.local. admin.labipv6.local. (
+        2026051901 ; Serial (formato YYYYMMDDNN recomendado)
+        604800     ; Refresh
+        86400      ; Retry
+        2419200    ; Expire
+        604800 )   ; Negative Cache TTL
+
+; Name Server
+@       IN NS      ns.labipv6.local.
+
+; Registros AAAA (IPv6)
+ns       IN AAAA    fd00:5555:2840::20
+servidor IN AAAA    fd00:5555:2840::30
+roteador IN AAAA    fd00:5555:2840::10
+cliente  IN AAAA    fd00:5555:2840::100
